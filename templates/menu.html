@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <main class="menu">
+    <div>
+      <h1 class="menu-title">TEG Mini</h1>
+      <p class="menu-subtitle">Hot-seat setup for a quick match.</p>
+    </div>
+
+    <form class="menu-card" method="post" action="/start">
+      <div class="field">
+        <label for="player-count">Players</label>
+        <select id="player-count" name="player_count" aria-label="Player count">
+          <option value="2">2 players</option>
+          <option value="3">3 players</option>
+          <option value="4" selected>4 players</option>
+          <option value="5">5 players</option>
+          <option value="6">6 players</option>
+        </select>
+      </div>
+
+      <div class="player-grid" id="player-grid">
+        <div class="player-row" data-player-index="1">
+          <span class="color-dot" style="background: #e4572e"></span>
+          <div class="field" style="flex: 1;">
+            <label for="player-1">Player 1</label>
+            <input id="player-1" name="player_1" placeholder="Player 1" />
+          </div>
+        </div>
+        <div class="player-row" data-player-index="2">
+          <span class="color-dot" style="background: #1f7a8c"></span>
+          <div class="field" style="flex: 1;">
+            <label for="player-2">Player 2</label>
+            <input id="player-2" name="player_2" placeholder="Player 2" />
+          </div>
+        </div>
+        <div class="player-row" data-player-index="3">
+          <span class="color-dot" style="background: #9a348e"></span>
+          <div class="field" style="flex: 1;">
+            <label for="player-3">Player 3</label>
+            <input id="player-3" name="player_3" placeholder="Player 3" />
+          </div>
+        </div>
+        <div class="player-row" data-player-index="4">
+          <span class="color-dot" style="background: #2a9d8f"></span>
+          <div class="field" style="flex: 1;">
+            <label for="player-4">Player 4</label>
+            <input id="player-4" name="player_4" placeholder="Player 4" />
+          </div>
+        </div>
+        <div class="player-row" data-player-index="5">
+          <span class="color-dot" style="background: #e9c46a"></span>
+          <div class="field" style="flex: 1;">
+            <label for="player-5">Player 5</label>
+            <input id="player-5" name="player_5" placeholder="Player 5" />
+          </div>
+        </div>
+        <div class="player-row" data-player-index="6">
+          <span class="color-dot" style="background: #264653"></span>
+          <div class="field" style="flex: 1;">
+            <label for="player-6">Player 6</label>
+            <input id="player-6" name="player_6" placeholder="Player 6" />
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="primary">Start Game</button>
+    </form>
+  </main>
+
+  <script>
+    const select = document.getElementById("player-count");
+    const rows = Array.from(document.querySelectorAll("[data-player-index]"));
+
+    function updateRows() {
+      const count = Number.parseInt(select.value, 10);
+      rows.forEach((row) => {
+        const index = Number.parseInt(row.dataset.playerIndex, 10);
+        row.style.display = index <= count ? "flex" : "none";
+      });
+    }
+
+    select.addEventListener("change", updateRows);
+    updateRows();
+  </script>
+{% endblock %}

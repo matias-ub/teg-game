@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <main class="app">
+    <header class="top-bar">
+      <div class="status">
+        <span class="label">Current Player</span>
+        <span class="value" style="color: {{ state.current_player.color }}">{{ state.current_player.name }}</span>
+      </div>
+      <div class="status">
+        <span class="label">Phase</span>
+        <span class="value">{{ state.phase|capitalize }}</span>
+      </div>
+    </header>
+
+    <section class="map-section">
+      <div class="map-toolbar">
+        <button type="button" id="zoom-out" class="ghost">-</button>
+        <button type="button" id="zoom-reset" class="ghost">Reset</button>
+        <button type="button" id="zoom-in" class="ghost">+</button>
+      </div>
+      <div id="map-container" class="map-container" aria-label="Game map"></div>
+    </section>
+
+    {% include "partials/game_panel.html" %}
+  </main>
+{% endblock %}

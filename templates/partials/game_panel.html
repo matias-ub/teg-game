@@ -1,0 +1,96 @@
+<section id="game-panel" class="panel">
+  <div class="panel-header">
+    <div class="status">
+      <span class="label">Current Player</span>
+      <span class="value" style="color: {{ state.current_player.color }}">{{ state.current_player.name }}</span>
+    </div>
+    <div class="status">
+      <span class="label">Phase</span>
+      <span class="value">{{ state.phase|capitalize }}</span>
+    </div>
+  </div>
+
+  <div class="panel-body">
+    <div class="selection">
+      <div>
+        <span class="label">Selected</span>
+        <span class="value">{{ state.selected_source_id or "None" }}</span>
+      </div>
+      <div>
+        <span class="label">Target</span>
+        <span class="value">{{ state.selected_target_id or "None" }}</span>
+      </div>
+    </div>
+
+    {% if state.phase == "reinforce" %}
+      <div class="selection">
+        <div>
+          <span class="label">Reinforcements</span>
+          <span class="value">{{ state.reinforcements_remaining }}</span>
+        </div>
+        <div class="hint">Reinforce stage: each player places troops.</div>
+      </div>
+    {% endif %}
+
+    {% if state.phase == "attack" %}
+      <form class="action-row" hx-post="/attack" hx-target="#game-panel" hx-swap="outerHTML">
+        <button type="submit" class="primary">Attack</button>
+      </form>
+    {% endif %}
+
+    {% if state.phase == "fortify" %}
+      <form class="action-row" hx-post="/fortify" hx-target="#game-panel" hx-swap="outerHTML">
+        <input
+          type="number"
+          name="troops"
+          min="1"
+          value="1"
+          class="fortify-input"
+          inputmode="numeric"
+        />
+        <button type="submit" class="primary">Move Troops</button>
+      </form>
+      <div class="hint">Select two adjacent owned territories to move troops.</div>
+    {% endif %}
+
+    {% if state.winner_id is none %}
+      <form class="action-row" hx-post="/end-phase" hx-target="#game-panel" hx-swap="outerHTML">
+        <button type="submit" class="ghost">End Phase</button>
+      </form>
+    {% endif %}
+
+    <form class="action-row" method="post" action="/quit">
+      <button type="submit" class="ghost">Quit Game</button>
+    </form>
+
+    {% if state.winner_id is not none %}
+      <div class="battle-log">
+        <div class="label">Victory</div>
+        <div class="battle-row">
+          <span>Winner</span>
+          <span>{{ state.players[state.winner_id].name }}</span>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if state.last_battle %}
+      <div class="battle-log">
+        <div class="label">Last Battle</div>
+        <div class="battle-row">
+          <span>Attacker</span>
+          <span>{{ state.last_battle.attacker_rolls }}</span>
+        </div>
+        <div class="battle-row">
+          <span>Defender</span>
+          <span>{{ state.last_battle.defender_rolls }}</span>
+        </div>
+        <div class="battle-row">
+          <span>Losses</span>
+          <span>A-{{ state.last_battle.attacker_losses }} / D-{{ state.last_battle.defender_losses }}</span>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <script id="game-data" type="application/json">{{ game_data | tojson }}</script>
+</section>

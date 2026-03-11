@@ -1,0 +1,246 @@
+{
+  "afghanistan": [
+    "china",
+    "india",
+    "middle_east",
+    "ukraine",
+    "ural"
+  ],
+  "alaska": [
+    "alberta",
+    "kamchatka",
+    "northwest_territory"
+  ],
+  "alberta": [
+    "alaska",
+    "northwest_territory",
+    "ontario",
+    "western_united_states"
+  ],
+  "argentina": [
+    "brazil",
+    "peru"
+  ],
+  "brazil": [
+    "argentina",
+    "north_africa",
+    "peru",
+    "venezuela"
+  ],
+  "central_america": [
+    "eastern_united_states",
+    "venezuela",
+    "western_united_states"
+  ],
+  "china": [
+    "afghanistan",
+    "india",
+    "mongolia",
+    "siam",
+    "siberia",
+    "ural"
+  ],
+  "congo": [
+    "east_africa",
+    "north_africa",
+    "south_africa"
+  ],
+  "east_africa": [
+    "congo",
+    "egypt",
+    "madagascar",
+    "middle_east",
+    "north_africa",
+    "south_africa"
+  ],
+  "eastern_australia": [
+    "new_guinea",
+    "western_australia"
+  ],
+  "eastern_united_states": [
+    "central_america",
+    "ontario",
+    "quebec",
+    "western_united_states"
+  ],
+  "egypt": [
+    "east_africa",
+    "middle_east",
+    "north_africa",
+    "southern_europe"
+  ],
+  "great_britain": [
+    "iceland",
+    "northern_europe",
+    "western_europe"
+  ],
+  "greenland": [
+    "iceland",
+    "northwest_territory",
+    "quebec"
+  ],
+  "iceland": [
+    "great_britain",
+    "greenland",
+    "northern_europe"
+  ],
+  "india": [
+    "afghanistan",
+    "china",
+    "middle_east",
+    "siam"
+  ],
+  "indonesia": [
+    "new_guinea",
+    "siam",
+    "western_australia"
+  ],
+  "irkutsk": [
+    "kamchatka",
+    "mongolia",
+    "siberia",
+    "yakursk"
+  ],
+  "japan": [
+    "kamchatka"
+  ],
+  "kamchatka": [
+    "alaska",
+    "irkutsk",
+    "japan",
+    "mongolia",
+    "yakursk"
+  ],
+  "madagascar": [
+    "east_africa",
+    "south_africa"
+  ],
+  "middle_east": [
+    "afghanistan",
+    "east_africa",
+    "egypt",
+    "india",
+    "southern_europe",
+    "ukraine"
+  ],
+  "mongolia": [
+    "china",
+    "irkutsk",
+    "kamchatka",
+    "siberia"
+  ],
+  "new_guinea": [
+    "eastern_australia",
+    "indonesia"
+  ],
+  "north_africa": [
+    "brazil",
+    "congo",
+    "east_africa",
+    "egypt",
+    "southern_europe",
+    "western_europe"
+  ],
+  "northern_europe": [
+    "great_britain",
+    "iceland",
+    "scandinavia",
+    "southern_europe",
+    "ukraine",
+    "western_europe"
+  ],
+  "northwest_territory": [
+    "alaska",
+    "alberta",
+    "greenland",
+    "ontario",
+    "quebec"
+  ],
+  "ontario": [
+    "alberta",
+    "eastern_united_states",
+    "northwest_territory",
+    "quebec",
+    "western_united_states"
+  ],
+  "peru": [
+    "argentina",
+    "brazil",
+    "venezuela"
+  ],
+  "quebec": [
+    "eastern_united_states",
+    "greenland",
+    "northwest_territory",
+    "ontario"
+  ],
+  "scandinavia": [
+    "northern_europe",
+    "ukraine"
+  ],
+  "siam": [
+    "china",
+    "india",
+    "indonesia"
+  ],
+  "siberia": [
+    "china",
+    "irkutsk",
+    "mongolia",
+    "ural",
+    "yakursk"
+  ],
+  "south_africa": [
+    "congo",
+    "east_africa",
+    "madagascar"
+  ],
+  "southern_europe": [
+    "egypt",
+    "middle_east",
+    "north_africa",
+    "northern_europe",
+    "ukraine",
+    "western_europe"
+  ],
+  "ukraine": [
+    "afghanistan",
+    "middle_east",
+    "northern_europe",
+    "scandinavia",
+    "southern_europe",
+    "ural"
+  ],
+  "ural": [
+    "afghanistan",
+    "china",
+    "siberia",
+    "ukraine"
+  ],
+  "venezuela": [
+    "brazil",
+    "central_america",
+    "peru"
+  ],
+  "western_australia": [
+    "eastern_australia",
+    "indonesia"
+  ],
+  "western_europe": [
+    "great_britain",
+    "north_africa",
+    "northern_europe",
+    "southern_europe"
+  ],
+  "western_united_states": [
+    "alberta",
+    "central_america",
+    "eastern_united_states",
+    "ontario"
+  ],
+  "yakursk": [
+    "irkutsk",
+    "kamchatka",
+    "siberia"
+  ]
+}
